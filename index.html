@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Vazirmatn',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,#021414,#000);
+  color:#eaffff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* همه محتوای سایت */
+.main{
+  position:relative;
+  z-index:2;
+}
+
+/* Header */
+header{
+  text-align:center;
+  padding:30px 15px;
+  font-size:26px;
+  font-weight:800;
+  color:#00fff0;
+  text-shadow:0 0 10px #00fff0,0 0 30px rgba(0,255,240,.8);
+}
+
+/* Products */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+  padding:20px;
+}
+
+.card{
+  background:rgba(0,0,0,.7);
+  border:1px solid rgba(0,255,240,.6);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:
+    0 0 15px rgba(0,255,240,.25),
+    inset 0 0 15px rgba(0,255,240,.1);
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:
+    0 0 35px rgba(0,255,240,.6),
+    inset 0 0 25px rgba(0,255,240,.25);
+}
+
+.card h3{
+  color:#00fff0;
+  margin-bottom:10px;
+  text-align:center;
+  text-shadow:0 0 8px rgba(0,255,240,.7);
+}
+
+.card p{
+  font-size:14px;
+  line-height:1.8;
+  opacity:.9;
+  text-align:center;
+}
+
+.card a{
+  display:block;
+  margin-top:18px;
+  padding:12px;
+  text-align:center;
+  border-radius:12px;
+  background:#00fff0;
+  color:#000;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 0 20px rgba(0,255,240,.8);
+  transition:.3s;
+}
+
+.card a:hover{
+  background:#2ffff4;
+  box-shadow:0 0 30px rgba(0,255,240,1);
+}
+
+/* Footer */
+.footer{
+  margin-top:40px;
+  padding:30px 15px;
+  text-align:center;
+  border-top:1px solid rgba(0,255,240,.4);
+  background:rgba(0,0,0,.6);
+  box-shadow:0 -10px 30px rgba(0,255,240,.15);
+}
+
+.footer h3{
+  color:#00fff0;
+  margin-bottom:10px;
+  text-shadow:0 0 10px rgba(0,255,240,.8);
+}
+
+.footer p{
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:15px;
+}
+
+.tg-link{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:14px;
+  background:#00fff0;
+  color:#000;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 0 25px rgba(0,255,240,.9);
+  transition:.3s;
+}
+
+.tg-link:hover{
+  background:#2ffff4;
+  box-shadow:0 0 40px rgba(0,255,240,1);
+}
+
+/* Snow - فقط بک‌گراند */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="main">
+
+<header>
+❄️ Neon Shop ❄️
+</header>
+
+<section class="products">
+
+<div class="card">
+  <h3>طراحی سایت</h3>
+  <p>طراحی سایت سریع و واکنش‌گرا مخصوص موبایل</p>
+  <a href="https://t.me/ali_sk17" target="_blank">سفارش در تلگرام</a>
+</div>
+
+<div class="card">
+  <h3>ربات تلگرام</h3>
+  <p>ربات فروش، مدیریت کانال و خدمات دیجیتال</p>
+  <a href="https://t.me/ali_sk17" target="_blank">سفارش در تلگرام</a>
+</div>
+
+<div class="card">
+  <h3>خدمات دیجیتال</h3>
+  <p>شماره مجازی، استارز، سرویس‌های خاص</p>
+  <a href="https://t.me/ali_sk17" target="_blank">سفارش در تلگرام</a>
+</div>
+
+</section>
+
+<footer class="footer">
+  <h3>تماس با ما</h3>
+  <p>برای سفارش و پشتیبانی در تلگرام پیام بدید</p>
+  <a class="tg-link" href="https://t.me/ali_sk17" target="_blank">ali_sk17</a>
+</footer>
+
+</div>
+
+<script>
+const canvas=document.getElementById("snow");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+let flakes=[];
+for(let i=0;i<120;i++){
+  flakes.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2+1,
+    s:Math.random()*1.5+0.5
+  });
+}
+
+function snow(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  ctx.beginPath();
+  flakes.forEach(f=>{
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  });
+  ctx.fill();
+
+  flakes.forEach(f=>{
+    f.y+=f.s;
+    if(f.y>canvas.height){
+      f.y=-5;
+      f.x=Math.random()*canvas.width;
+    }
+  });
+
+  requestAnimationFrame(snow);
+}
+snow();
+</script>
+
+</body>
+</html>
